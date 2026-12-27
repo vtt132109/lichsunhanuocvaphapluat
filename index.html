@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ôn thi Lí luận nhà nước và pháp luật</title>
+<meta name="description" content="Tự học 8 chủ đề Lí luận chung về nhà nước và pháp luật: bài học ngắn, thẻ nhớ, trắc nghiệm, dàn ý và thi thử.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,800;1,400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1210);--ink:light-dark(#241512,#f6ebe8);--soft:light-dark(#6b5551,#c3aca6);--field:light-dark(#c4261d,#7d1a13);--deep:light-dark(#8c140e,#4d0d09);--tab:#ffd42e;--line:light-dark(#e6d9d6,#46312d);--tint:light-dark(#fbf1ef,#291c19);--link:light-dark(#a81b13,#ff9c8f);--ok:light-dark(#0c6b3f,#6fdca5);--no:light-dark(#b3160d,#ff9c8f)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Be Vietnam Pro",system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.in{max-width:1120px;margin:auto}
+h1,h2,h3,h4{line-height:1.2;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(30px,4.6vw,48px);line-height:1.1;font-weight:800;outline:0}
+h2{font-size:clamp(22px,2.6vw,28px);font-weight:800}
+h4{font-size:18px}
+p,ul,ol{margin:0 0 1em;max-width:70ch}ul,ol{padding-left:1.3em}li{margin:.3em 0}
+a{color:var(--link)}
+:focus-visible{outline:3px solid light-dark(#1552d8,#9dc1ff);outline-offset:2px}
+button,.btn{font:inherit;font-weight:600;min-height:44px;padding:9px 18px;border:2px solid var(--ink);border-radius:6px;background:none;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{background:var(--tint)}
+.pri,.pri:hover{background:var(--tab);border-color:var(--tab);color:#241512}
+small{font-size:13.5px;color:var(--soft)}
+.pg{white-space:nowrap}
+header.top{background:var(--deep);color:#fff;display:flex;gap:0 20px;justify-content:space-between;padding:0 max(5vw,16px);position:sticky;top:0;z-index:2}
+header.top a{color:#fff;text-decoration:none;font-weight:600;min-height:48px;display:flex;align-items:center}
+header.top a:hover{text-decoration:underline}
+/* trang chủ */
+.hero{background:var(--field);color:#fff}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0;align-items:stretch}
+.cover{background:var(--deep);border-radius:8px 0 0 8px;padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;justify-content:space-between;gap:28px;box-shadow:inset 14px 0 0 #0003}
+.cover p{margin:0}
+.tabs{list-style:none;margin:0;padding:18px 0;max-width:none;background:linear-gradient(90deg,#d9cfca,#fff 7%,#efe7e3);background-size:24px 100%;background-repeat:no-repeat;display:grid;gap:8px}
+.tabs li{margin:0}
+.tabs a{display:flex;align-items:center;gap:14px;min-height:54px;padding:8px 16px 8px 30px;background:var(--tab);color:#241512;text-decoration:none;font-weight:600;line-height:1.3;border-radius:0 8px 8px 0;margin-right:calc(var(--i)*12px);transition:margin .15s}
+.tabs a:hover{margin-right:0}
+.tabs b{font-size:24px;font-weight:800;width:1.1em;flex:none}
+.tabs span{flex:1}
+.tabs small{color:#241512;flex:none}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:24px;padding:0;list-style:none;max-width:none;margin:0}
+.how li{border-top:4px solid var(--tab);padding-top:12px;margin:0}
+.exam{background:var(--tint)}
+/* chủ đề */
+.head{background:var(--field);color:#fff;padding-bottom:0}
+.head p{margin-bottom:14px}.head small{color:#fff}
+.nav{display:flex;gap:4px;overflow-x:auto}
+.nav a{flex:none;min-height:48px;display:flex;align-items:center;padding:0 18px;color:#fff;font-weight:600;text-decoration:none;border-radius:8px 8px 0 0}
+.nav a:hover{background:#0002}
+.nav a[aria-current]{background:var(--bg);color:var(--ink)}
+.core{font-size:clamp(18px,2vw,21px);line-height:1.5;max-width:62ch}
+.toc{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;padding:14px 0;max-width:none;border-block:1px solid var(--line);margin-bottom:32px}
+.toc button{border:0;padding:4px 0;color:var(--link);text-align:left;text-decoration:underline;text-underline-offset:3px}.sec h2{outline:0}
+.sec{margin-bottom:44px}
+blockquote{margin:0 0 1em;padding:14px 18px;background:var(--tint);border-radius:6px;max-width:74ch;font-style:italic}
+.scroll{overflow-x:auto;margin-bottom:1em}
+table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.5}
+th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}
+th{border-bottom:2px solid var(--ink)}td:first-child{font-weight:600}
+.steps{list-style:none;counter-reset:s;padding:0;max-width:80ch}
+.steps li{counter-increment:s;display:grid;grid-template-columns:38px minmax(0,1fr);margin:0;padding:9px 0;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);font-weight:800;font-size:22px;line-height:1.2;color:var(--link);grid-row:span 2}
+.steps span{grid-column:2}
+.note{padding:12px 16px;border-radius:6px;max-width:74ch;background:var(--tint)}
+.tip{background:var(--tab);color:#241512}.tip small{color:#241512}
+.trap{background:none;border:2px solid var(--link)}
+.upd{background:light-dark(#dfeaff,#1b2b4a)}
+.mine{border:1px dashed var(--soft);background:none}
+mark{color:#241512;padding:1px 4px;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark.a{background:#ffe066}mark.b{background:#a8dcff}mark.c{background:#ffb9c6}
+.ex{margin-bottom:18px;max-width:74ch}.ex p{margin:0;font-size:18px;line-height:1.75}
+.tree{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:28px}
+.tree>div{border-top:6px solid var(--field);padding-top:14px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;max-width:none}
+.flow span{flex:1 1 200px;background:var(--field);color:#fff;font-weight:600;padding:14px 34px 14px 26px;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%,14px 50%)}
+.flow small{display:block;color:#fff;font-weight:400}
+details{border-bottom:1px solid var(--line);max-width:80ch}
+summary{padding:12px 0;font-weight:600;cursor:pointer}
+/* thẻ nhớ, trắc nghiệm */
+.card{display:grid;place-content:center;text-align:center;width:100%;max-width:680px;min-height:270px;padding:28px;margin:14px 0;font-size:clamp(19px,2.4vw,24px);line-height:1.4;border:0;border-radius:10px;background:var(--field);color:#fff}
+.card:hover{background:var(--field)}
+.card.back,.card.back:hover{background:var(--tab);color:#241512;font-weight:400;font-size:clamp(17px,2vw,20px)}
+.card small{display:block;margin-top:18px;color:inherit}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:16px 0}
+fieldset{border:0;padding:0;margin:0 0 34px;max-width:760px}
+legend{font-weight:600;font-size:18px;padding:0;margin-bottom:10px;line-height:1.45}
+.opt{display:block;width:100%;text-align:left;font-weight:400;margin:8px 0;border:1.5px solid var(--line);line-height:1.45}
+.opt[aria-pressed=true]{border-color:var(--ink);background:var(--tint);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt.ok{border-color:var(--ok);color:var(--ok);font-weight:600}.opt.no{border-color:var(--no);color:var(--no)}
+.opt:disabled{cursor:default}.opt:disabled:not(.ok,.no){color:var(--soft)}
+.score{font-size:clamp(24px,4vw,38px);font-weight:800;line-height:1.2;margin:0 0 8px}
+footer{border-top:1px solid var(--line)}
+@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}.cover{border-radius:8px 8px 0 0}.tabs{padding:12px 0}.tabs a{margin-right:calc(var(--i)*5px);padding-left:22px}}
+@media(max-width:640px){thead{display:none}tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}td{display:block;border:0;padding:3px 0}td::before{content:attr(data-l);display:block;font-weight:400;font-size:13.5px;color:var(--soft)}td[data-l=""]::before,td:empty{display:none}.nav a{padding:0 13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{header.top,.nav,footer{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><a href="#trang-chu">8 chủ đề Lí luận</a><a href="#thi-thu">Thi thử</a></header>
+<main id="app"><noscript><p class="band">Trang cần bật JavaScript để hiển thị bài học.</p></noscript></main>
+<footer class="band"><div class="in"><small>Biên soạn để tự học theo Giáo trình Lí luận chung về nhà nước và pháp luật, Trường Đại học Luật Hà Nội, NXB Tư pháp, 2024 (tái bản lần thứ 8). "tr." là số trang trong sách. Các ô "Phần tổng hợp" và "Sách đã cũ" là phần bổ sung, không phải lời của giáo trình. Tiến độ chỉ lưu trên trình duyệt này.</small></div></footer>
+<script src="data.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s), app = $('#app'), KEY = 'onthi-llnnpl';
+let save = {};
+try { save = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
+const store = (k, v) => { save[k] = v; try { localStorage.setItem(KEY, JSON.stringify(save)); } catch {} };
+const shuffle = a => { a = [...a]; for (let i = a.length; i > 1;) { const j = Math.random() * i-- | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pages = h => h.replace(/\s*\{([\d–, ]+)\}/g, ' <small class="pg">(tr. $1)</small>');
+const TABS = [['', 'Bài học'], ['the-nho', 'Thẻ nhớ'], ['trac-nghiem', 'Trắc nghiệm'], ['dan-y', 'Dàn ý và hỏi đáp']];
+
+function home() {
+  app.innerHTML = `<section class="hero band"><div class="in"><div class="cover"><h1 tabindex="-1">8 chủ đề, học đến đâu chắc đến đó</h1><p>Mỗi chủ đề có bài học ngắn, thẻ nhớ, trắc nghiệm và dàn ý trả lời, kèm số trang để tra lại giáo trình.</p><p><a class="btn pri" href="#${save.last || 'de-1'}">${save.last ? 'Học tiếp chủ đề ' + save.last.slice(3) : 'Bắt đầu chủ đề 1'}</a></p></div>
+  <ol class="tabs">${TOPICS.map((t, i) => `<li><a style="--i:${i}" href="#de-${i + 1}"><b>${i + 1}</b><span>${t.t}</span>${save['q' + i] != null ? `<small>${save['q' + i]}/${t.q.length} câu đúng</small>` : ''}</a></li>`).join('')}</ol></div></section>
+  <section class="band"><div class="in"><h2>Cách học một chủ đề</h2><ol class="how">
+  <li><b>Đọc bài học</b><br>Nắm câu tóm tắt đầu trang trước, sau đó mới đọc bảng và ví dụ.</li>
+  <li><b>Lật thẻ nhớ</b><br>Tự nói đáp án thành lời rồi mới lật. Thẻ chưa nhớ sẽ quay lại.</li>
+  <li><b>Làm trắc nghiệm</b><br>Mỗi câu có giải thích và số trang. Sai câu nào, mở sách đúng trang đó.</li>
+  <li><b>Nói theo dàn ý</b><br>Che phần chi tiết, nhìn dàn ý và trình bày như khi thi hoặc thuyết trình.</li></ol></div></section>
+  <section class="band exam"><div class="in"><h2>Thi thử 20 câu ngẫu nhiên từ cả 8 chủ đề</h2><p>Nộp bài xong mới biết đáp án, kèm gợi ý chủ đề cần ôn lại.${save.exam != null ? ` Lần gần nhất: <b>${save.exam}/20</b>.` : ''}</p><a class="btn pri" href="#thi-thu">Vào thi thử</a></div></section>`;
+}
+
+// items: [câu hỏi, [đúng, sai, sai, sai], giải thích, trang, số chủ đề]. instant: chấm ngay từng câu; ngược lại chấm khi nộp.
+function quiz(box, items, instant, done) {
+  const opts = items.map(q => shuffle(q[1].map((t, k) => [t, k === 0]))), pick = items.map(() => null);
+  box.innerHTML = items.map((q, i) => `<fieldset><legend>Câu ${i + 1}. ${q[0]}</legend>${opts[i].map((o, k) => `<button class="opt" aria-pressed="false" data-i="${i}" data-k="${k}">${o[0]}</button>`).join('')}<div role="status"></div></fieldset>`).join('') +
+    (instant ? '' : '<div class="row"><button class="pri" id="nop">Nộp bài</button><span role="status" id="thieu"></span></div>') + '<div id="kq" tabindex="-1"></div>';
+  const sets = box.querySelectorAll('fieldset');
+  const grade = i => {
+    const right = pick[i] != null && opts[i][pick[i]][1];
+    sets[i].querySelectorAll('.opt').forEach((b, k) => { b.disabled = true; if (opts[i][k][1]) b.classList.add('ok'); else if (k === pick[i]) b.classList.add('no'); });
+    sets[i].querySelector('[role=status]').innerHTML = `<p class="note"><b>${right ? 'Đúng.' : pick[i] == null ? 'Bạn chưa chọn.' : 'Chưa đúng.'}</b> ${right ? '' : `Đáp án: ${items[i][1][0]}. `}${items[i][2]} <small class="pg">(tr. ${items[i][3]})</small></p>`;
+  };
+  const finish = () => done(items.filter((q, i) => pick[i] == null || !opts[i][pick[i]][1]), $('#kq'));
+  box.onclick = e => {
+    const b = e.target.closest('.opt');
+    if (b) {
+      const i = +b.dataset.i;
+      pick[i] = +b.dataset.k;
+      sets[i].querySelectorAll('.opt').forEach(x => x.setAttribute('aria-pressed', x === b));
+      if (instant) { grade(i); if (!pick.includes(null)) finish(); }
+    } else if (e.target.id === 'nop') {
+      const left = pick.filter(p => p == null).length;
+      if (left && !e.target.dataset.sure) { e.target.dataset.sure = 1; $('#thieu').textContent = `Còn ${left} câu chưa làm. Bấm lần nữa để nộp luôn.`; return; }
+      items.forEach((_, i) => grade(i)); e.target.parentNode.remove(); finish();
+      $('#kq').focus(); $('#kq').scrollIntoView();
+    }
+  };
+}
+
+function exam() {
+  app.innerHTML = '<section class="band head"><div class="in"><h1 tabindex="-1">Thi thử 20 câu</h1><p>Chọn hết đáp án rồi bấm nộp ở cuối trang.</p></div></section><section class="band"><div class="in" id="box"></div></section>';
+  const all = TOPICS.map((t, n) => shuffle(t.q).map(q => [...q, n]));
+  // Mỗi chủ đề ít nhất 2 câu, 4 câu còn lại lấy ngẫu nhiên.
+  const items = shuffle([...all.flatMap(a => a.slice(0, 2)), ...shuffle(all.flatMap(a => a.slice(2))).slice(0, 4)]);
+  quiz($('#box'), items, false, (wrong, kq) => {
+    const n = 20 - wrong.length, weak = [...new Set(wrong.map(q => q[4]))].sort((a, b) => a - b);
+    store('exam', n);
+    kq.innerHTML = `<p class="score">Đúng ${n}/20 câu</p>${weak.length ? `<p>Nên ôn lại:</p><ul>${weak.map(i => `<li><a href="#de-${i + 1}">Chủ đề ${i + 1}: ${TOPICS[i].t}</a> (sai ${wrong.filter(q => q[4] === i).length})</li>`).join('')}</ul>` : '<p>Không sai câu nào.</p>'}<button class="pri" id="lai">Làm đề khác</button>`;
+    $('#lai').onclick = () => { exam(); scrollTo(0, 0); };
+  });
+}
+
+function cards(box, list) {
+  let queue = shuffle(list), back = false;
+  const draw = focus => {
+    if (!queue.length) {
+      box.innerHTML = `<p class="score">Đã nhớ cả ${list.length} thẻ</p><button class="pri" id="lai">Học lại từ đầu</button>`;
+      $('#lai').onclick = () => { queue = shuffle(list); back = false; draw(true); };
+      return $('#lai').focus();
+    }
+    box.innerHTML = `<p>Còn ${queue.length}/${list.length} thẻ. Tự trả lời trước rồi bấm vào thẻ.</p><button class="card ${back ? 'back' : ''}" id="the" aria-live="polite">${queue[0][+back]}<small>${back ? 'Bấm để xem lại câu hỏi' : 'Bấm để xem đáp án'}</small></button>${back ? '<div class="row"><button id="chua">Chưa nhớ, hỏi lại sau</button><button class="pri" id="nho">Nhớ rồi</button></div>' : ''}`;
+    $('#the').onclick = () => { back = !back; draw(true); };
+    if (back) {
+      $('#chua').onclick = () => { queue.push(queue.shift()); back = false; draw(true); };
+      $('#nho').onclick = () => { queue.shift(); back = false; draw(true); };
+    }
+    if (focus) $('#the').focus();
+  };
+  draw();
+}
+
+function topic(i, tab) {
+  const t = TOPICS[i], id = `de-${i + 1}`;
+  store('last', id);
+  app.innerHTML = `<section class="band head"><div class="in"><p><small>Chủ đề ${i + 1}/8, giáo trình ${t.pg}</small></p><h1 tabindex="-1">${t.t}</h1><p>${t.full}.</p><nav class="nav" aria-label="Phần của chủ đề">${TABS.map(([k, n]) => `<a href="#${id}${k && '-' + k}" ${k === tab ? 'aria-current="page"' : ''}>${n}</a>`).join('')}</nav></div></section><section class="band"><div class="in" id="box"></div></section>`;
+  const box = $('#box');
+  if (tab === 'the-nho') cards(box, t.c);
+  else if (tab === 'trac-nghiem') quiz(box, t.q, true, (wrong, kq) => {
+    const n = t.q.length - wrong.length;
+    store('q' + i, n);
+    kq.innerHTML = `<p class="score">Đúng ${n}/${t.q.length} câu</p><div class="row"><button id="lai">Làm lại</button>${i < 7 ? `<a class="btn pri" href="#de-${i + 2}">Sang chủ đề ${i + 2}</a>` : '<a class="btn pri" href="#thi-thu">Vào thi thử</a>'}</div>`;
+    $('#lai').onclick = () => { topic(i, tab); scrollTo(0, 0); };
+  });
+  else if (tab === 'dan-y') box.innerHTML = `<div class="sec"><h2>Dàn ý trả lời hoặc thuyết trình</h2><ol class="steps">${t.o.map(x => `<li><span>${x}</span></li>`).join('')}</ol></div><div class="sec"><h2>Câu có thể bị hỏi thêm</h2>${t.f.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div><a class="btn pri" href="#${id}-trac-nghiem">Làm trắc nghiệm chủ đề này</a>`;
+  else {
+    box.innerHTML = pages(`<p class="core">${t.core}</p><ul class="toc">${t.s.map(([h], k) => `<li><button class="go" data-k="${k}">${h}</button></li>`).join('')}</ul>${t.s.map(([h, b]) => `<section class="sec"><h2 tabindex="-1">${h}</h2>${b}</section>`).join('')}<div class="row"><a class="btn pri" href="#${id}-the-nho">Ôn bằng thẻ nhớ</a><a class="btn" href="#${id}-trac-nghiem">Làm trắc nghiệm</a></div>`);
+    box.onclick = e => { const g = e.target.closest('.go'); if (g) { const h = box.querySelectorAll('.sec h2')[g.dataset.k]; h.scrollIntoView(); h.focus({ preventScroll: true }); } };
+  }
+}
+
+function route(first) {
+  const h = location.hash.slice(1), m = h.match(/^de-([1-8])(?:-(the-nho|trac-nghiem|dan-y))?$/);
+  if (m) topic(m[1] - 1, m[2] || ''); else if (h === 'thi-thu') exam(); else home();
+  document.title = (m ? `Chủ đề ${m[1]}: ${TOPICS[m[1] - 1].t}` : h === 'thi-thu' ? 'Thi thử' : 'Ôn thi Lí luận nhà nước và pháp luật');
+  if (first !== true) { scrollTo(0, 0); app.querySelector('h1').focus({ preventScroll: true }); }
+}
+addEventListener('hashchange', route);
+route(true);
+}
+</script>
+</body>
+</html>
