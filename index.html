@@ -62,9 +62,13 @@ table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.5}
 th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}
 th{border-bottom:2px solid var(--ink)}td:first-child{font-weight:600}
 .steps{list-style:none;counter-reset:s;padding:0;max-width:80ch}
-.steps li{counter-increment:s;display:grid;grid-template-columns:38px minmax(0,1fr);margin:0;padding:9px 0;border-bottom:1px solid var(--line)}
-.steps li::before{content:counter(s);font-weight:800;font-size:22px;line-height:1.2;color:var(--link);grid-row:span 2}
-.steps span{grid-column:2}
+.steps>li{counter-increment:s;display:grid;grid-template-columns:38px minmax(0,1fr);margin:0;padding:9px 0;border-bottom:1px solid var(--line)}
+.steps>li::before{content:counter(s);font-weight:800;font-size:22px;line-height:1.2;color:var(--link);grid-row:span 2}
+.steps span,.steps details{grid-column:2}
+.steps details{border:0}
+.src{list-style:none;padding:0;margin:4px 0 12px}
+.src li{margin:0;padding:6px 0;border-bottom:1px solid var(--line)}
+.src b{white-space:nowrap}
 .note{padding:12px 16px;border-radius:6px;max-width:74ch;background:var(--tint)}
 .tip{background:var(--tab);color:#241512}.tip small{color:#241512}
 .trap{background:none;border:2px solid var(--link)}
@@ -115,6 +119,7 @@ footer{border-top:1px solid var(--line)}
 <footer class="band"><div class="in"><small>Biên soạn để tự học theo Giáo trình Lí luận chung về nhà nước và pháp luật, Trường Đại học Luật Hà Nội, NXB Tư pháp, 2024 (tái bản lần thứ 8). "tr." là số trang trong sách. Các ô "Phần tổng hợp" và "Sách đã cũ" là phần bổ sung, không phải lời của giáo trình. Tiến độ chỉ lưu trên trình duyệt này.</small></div></footer>
 <script src="data.js"></script>
 <script src="to-sach.js"></script>
+<script src="can-cu.js"></script>
 <script>
 {
 const $ = s => document.querySelector(s), app = $('#app'), KEY = 'onthi-llnnpl';
@@ -168,6 +173,8 @@ function quiz(box, items, instant, done) {
 const flags = i => `<ul class="flags">${MARKS[i].m.filter(x => x[4]).map(x => `<li><b>${x[0]}</b>${x[4]}</li>`).join('')}</ul>`;
 const marks = i => `<ul class="marks">${MARKS[i].m.map(([p, c, t, n], k) => `<li><b>${p}<small>${{ d: 'đầu', g: 'giữa', c: 'cuối' }[POS[i][k]]} trang</small></b><span><mark class="${{ v: 'a', x: 'b', h: 'c' }[c]}">${t}</mark><small>Ghi lề: ${n}</small></span></li>`).join('')}</ul>` +
   (MARKS[i].w ? `<p class="note mine"><b>Giấy note dán ở tr. ${MARKS[i].w[0]}</b> (sách không có mục này, đây là phần tổng hợp). ${MARKS[i].w[1]}</p>` : '');
+const src = r => `${r[0] === 0 ? '<p>Sách không có mục riêng cho ý này, phần trả lời tổng hợp từ:</p>' : ''}<ul class="src">${r.filter(Boolean).map(([p, c, t]) => `<li><b>Tr. ${p}, ${{ d: 'đầu', g: 'giữa', c: 'cuối' }[c]} trang:</b> tìm dòng "${t}"</li>`).join('')}</ul>`;
+const where = i => ['Mở sách ở đâu để trả lời?', '<p>Lật tới trang, tìm đúng dòng trong ngoặc kép rồi đọc tiếp từ đó.</p>' + REFS[i].a.map(([h, k]) => `<h3>${h}</h3>${k.map(x => src(REFS[i].o[x])).join('')}`).join('')];
 const legend = '<ul><li><mark class="a">Vàng</mark>: định nghĩa. Tô trọn câu bắt đầu bằng cụm này, thường là câu in nghiêng. Nếu cụm là tên mục thì tô cả câu định nghĩa ngay sau nó.</li><li><mark class="b">Xanh</mark>: các ý phải liệt kê. Chỉ tô tên ý, không tô phần giải thích.</li><li><mark class="c">Hồng</mark>: chỗ phân biệt, câu chốt. Chỉ tô cụm ngắn.</li></ul>';
 
 function book() {
@@ -175,7 +182,7 @@ function book() {
   <div class="sec noprint"><h2>Làm theo thứ tự này</h2><ol class="steps"><li><b>Dán tab trước</b><span>Mỗi chủ đề một màu giấy, ghi đúng nhãn bên dưới, dán so le ở mép phải. Chỉ dán chừng này, dán nhiều quá sẽ khó tìm.</span></li><li><b>Tô theo 3 màu</b><span>Cả sách dùng chung một quy ước, xem ngay dưới.</span></li><li><b>Ghi số ra lề</b><span>Ví dụ "Đặc trưng 1", "TH 3". Khi chép bài chỉ cần đi theo số.</span></li><li><b>Kẹp bảng này vào bìa sách</b><span>In ra rồi tập lật: chọn một câu ở phần Dàn ý, bấm giờ xem bao lâu tìm thấy trang.</span></li></ol>
   <p class="note trap"><b>Hỏi trước khi thi.</b> Đề có cho mở sách không, có cho dán tab, viết thêm vào sách hoặc mang bảng in không. Phần ghi tay nên viết trên giấy note để gỡ được.</p><button class="pri" id="in">In bảng này</button></div>
   <div class="sec"><h2>Quy ước màu</h2>${legend}</div>
-  ${TOPICS.map((t, i) => `<section class="sec"><h2>${i + 1}. ${t.t}</h2>${flags(i)}${marks(i)}</section>`).join('')}</div></section>`;
+  ${TOPICS.map((t, i) => `<section class="sec"><h2>${i + 1}. ${t.t}</h2>${flags(i)}${marks(i)}</section>`).join('')}<section class="sec"><h2>Ngoài 8 chủ đề: khái niệm và đối tượng</h2>${flags(8)}${marks(8)}</section></div></section>`;
   $('#in').onclick = () => print();
 }
 
@@ -224,9 +231,10 @@ function topic(i, tab) {
     $('#lai').onclick = () => { topic(i, tab); scrollTo(0, 0); };
   });
   else if (tab === 'to-sach') box.innerHTML = `<div class="sec"><h2>Tab dán mép sách</h2><p>Số đứng trước là trang cần dán.</p>${flags(i)}</div><div class="sec"><h2>Chỗ cần tô</h2>${legend}${marks(i)}</div><a class="btn pri" href="#to-sach">Xem bảng cả 8 chủ đề để in</a>`;
-  else if (tab === 'dan-y') box.innerHTML = `<div class="sec"><h2>Dàn ý trả lời hoặc thuyết trình</h2><ol class="steps">${t.o.map(x => `<li><span>${x}</span></li>`).join('')}</ol></div><div class="sec"><h2>Câu có thể bị hỏi thêm</h2>${t.f.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div><a class="btn pri" href="#${id}-trac-nghiem">Làm trắc nghiệm chủ đề này</a>`;
+  else if (tab === 'dan-y') box.innerHTML = `<div class="sec"><h2>Dàn ý trả lời hoặc thuyết trình</h2><ol class="steps">${t.o.map((x, k) => `<li><span>${x}</span><details><summary>Mở sách ở đâu?</summary>${src(REFS[i].o[k])}</details></li>`).join('')}</ol></div><div class="sec"><h2>Câu có thể bị hỏi thêm</h2>${t.f.map(([q, a], k) => `<details><summary>${q}</summary><p>${a}</p>${src(REFS[i].f[k])}</details>`).join('')}</div><a class="btn pri" href="#${id}-trac-nghiem">Làm trắc nghiệm chủ đề này</a>`;
   else {
-    box.innerHTML = pages(`<p class="core">${t.core}</p><ul class="toc">${t.s.map(([h], k) => `<li><button class="go" data-k="${k}">${h}</button></li>`).join('')}</ul>${t.s.map(([h, b]) => `<section class="sec"><h2 tabindex="-1">${h}</h2>${b}</section>`).join('')}<div class="row"><a class="btn pri" href="#${id}-the-nho">Ôn bằng thẻ nhớ</a><a class="btn" href="#${id}-trac-nghiem">Làm trắc nghiệm</a></div>`);
+    const secs = [t.s[0], where(i), ...t.s.slice(1)];
+    box.innerHTML = pages(`<p class="core">${t.core}</p><ul class="toc">${secs.map(([h], k) => `<li><button class="go" data-k="${k}">${h}</button></li>`).join('')}</ul>${secs.map(([h, b]) => `<section class="sec"><h2 tabindex="-1">${h}</h2>${b}</section>`).join('')}<div class="row"><a class="btn pri" href="#${id}-the-nho">Ôn bằng thẻ nhớ</a><a class="btn" href="#${id}-trac-nghiem">Làm trắc nghiệm</a></div>`);
     box.onclick = e => { const g = e.target.closest('.go'); if (g) { const h = box.querySelectorAll('.sec h2')[g.dataset.k]; h.scrollIntoView(); h.focus({ preventScroll: true }); } };
   }
 }
